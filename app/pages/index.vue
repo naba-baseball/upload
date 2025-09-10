@@ -7,6 +7,8 @@ definePageMeta({
   },
 })
 
+const { data: history, refresh: refreshHistory } = useAsyncData('history', () => $fetch('/api/history'))
+
 const loadingProgress = ref(0)
 const loading = ref(false)
 const toast = useToast()
@@ -35,6 +37,20 @@ async function handleUpload(event: SubmitEvent) {
     throw err
   }).finally(() => { stopProgressSync() })
   loadingProgress.value = 100
+  try {
+    await $fetch('/api/history', {
+      method: 'POST',
+      body: { name: formFile.name, size: formFile.size },
+    })
+    await refreshHistory()
+  }
+  catch (err) {
+    toast.add({
+      title: 'Could not save upload history',
+      description: 'Your file was uploaded, but the history could not be updated.',
+      color: 'orange',
+    })
+  }
   await $fetch('/api/deploy', { method: 'POST' }).catch((err) => {
     toast.add({
       title: 'Deployment trigger failed',
@@ -52,35 +68,58 @@ async function handleUpload(event: SubmitEvent) {
 </script>
 
 <template>
-  <UCard as="section">
-    <template #header>
-      <div class="text-lg font-bold">
-        Upload the reports file here
+  <div class="space-y-4">
+    <UCard v-if="history" as="section">
+      <template #header>
+        <div class="text-lg font-bold">
+          Last Upload
+        </div>
+      </template>
+      <div class="space-y-2">
+        <p>
+          <strong>File name:</strong>
+          {{ history.name }}
+        </p>
+        <p>
+          <strong>Size:</strong>
+          {{ (history.size / 1024 / 1024).toFixed(2) }} MB
+        </p>
+        <p>
+          <strong>Date:</strong>
+          {{ new Date(history.createdAt).toLocaleString() }}
+        </p>
       </div>
-    </template>
-    <form
-      name="upload"
-      method="POST"
-      enctype="multipart/form-data"
-      class="space-y-4"
-      @submit.prevent="handleUpload($event as SubmitEvent)"
-    >
-      <UFormField label="Upload reports file">
-        <UInput type="file" name="file" icon="i-lucide-file-archive" required />
-        <template #help>
-          <span>
-            Upload could take several minutes
-          </span>
-        </template>
-      </UFormField>
-      <UButton
-        icon="i-lucide-upload"
-        type="submit"
-        :loading="loading"
+    </UCard>
+    <UCard as="section">
+      <template #header>
+        <div class="text-lg font-bold">
+          Upload the reports file here
+        </div>
+      </template>
+      <form
+        name="upload"
+        method="POST"
+        enctype="multipart/form-data"
+        class="space-y-4"
+        @submit.prevent="handleUpload($event as SubmitEvent)"
       >
-        Upload file
-      </UButton>
-      <UProgress indicator :color="loadingProgress === 100 ? 'success' : 'primary'" :model-value="loadingProgress" />
-    </form>
-  </UCard>
+        <UFormField label="Upload reports file">
+          <UInput type="file" name="file" icon="i-lucide-file-archive" required />
+          <template #help>
+            <span>
+              Upload could take several minutes
+            </span>
+          </template>
+        </UFormField>
+        <UButton
+          icon="i-lucide-upload"
+          type="submit"
+          :loading="loading"
+        >
+          Upload file
+        </UButton>
+        <UProgress indicator :color="loadingProgress === 100 ? 'success' : 'primary'" :model-value="loadingProgress" />
+      </form>
+    </UCard>
+  </div>
 </template>

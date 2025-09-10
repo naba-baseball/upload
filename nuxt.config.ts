@@ -41,6 +41,7 @@ export default defineNuxtConfig({
   modules: ['@vueuse/nuxt', '@nuxt/eslint', '@nuxt/ui', '@nuxthub/core', 'nuxt-auth-utils'],
   hub: {
     blob: true,
+    kv: true,
   },
   nitro: {
     experimental: {
