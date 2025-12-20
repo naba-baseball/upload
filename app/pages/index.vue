@@ -55,8 +55,11 @@ async function handleUpload(event: SubmitEvent) {
   <UCard as="section">
     <template #header>
       <div class="text-lg font-bold">
-        Upload the reports file here
+        Upload the reports file
       </div>
+      <p class="text-sm">
+        Usually this file is named <span class="font-semibold">reports.tar.gz</span>
+      </p>
     </template>
     <form
       name="upload"
@@ -65,7 +68,7 @@ async function handleUpload(event: SubmitEvent) {
       class="space-y-4"
       @submit.prevent="handleUpload($event as SubmitEvent)"
     >
-      <UFormField label="Upload reports file">
+      <UFormField label="Select reports file">
         <UInput type="file" name="file" icon="i-lucide-file-archive" required />
         <template #help>
           <span>
