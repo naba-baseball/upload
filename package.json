@@ -2,7 +2,7 @@
   "name": "@naba-baseball/upload",
   "type": "module",
   "private": true,
-  "packageManager": "pnpm@10.13.1",
+  "packageManager": "pnpm@10.26.1",
   "scripts": {
     "build": "nuxt build",
     "dev": "nuxt dev",
@@ -12,15 +12,15 @@
     "typecheck": "nuxt prepare && vue-tsc -b --noEmit"
   },
   "devDependencies": {
-    "@antfu/eslint-config": "^5.4.1",
+    "@antfu/eslint-config": "^6.7.1",
     "@iconify-json/lucide": "^1.2.82",
     "@nuxt/eslint": "^1.12.1",
-    "@nuxt/fonts": "^0.11.4",
-    "@nuxt/ui": "^3.3.7",
+    "@nuxt/fonts": "^0.12.1",
+    "@nuxt/ui": "^4.3.0",
     "@nuxthub/core": "^0.10.3",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "@vercel/blob": "^2.0.0",
-    "@vueuse/nuxt": "^13.9.0",
+    "@vueuse/nuxt": "^14.1.0",
     "nuxt": "^4.2.2",
     "nuxt-auth-utils": "^0.5.26",
     "tailwindcss": "^4.1.18",
