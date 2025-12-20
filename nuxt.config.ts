@@ -30,19 +30,24 @@ export default defineNuxtConfig({
   },
   extends: 'github:naba-baseball/naba-base-layer/layer',
   runtimeConfig: {
-    discordWebhook: '',
-    deployWebhook: '',
+    discordWebhook: 'change_me',
+    deployWebhook: 'change_me',
     auth: {
       /** username:password */
       user: '',
     },
   },
-  compatibilityDate: '2025-07-20',
+  compatibilityDate: '2025-12-20',
   modules: ['@vueuse/nuxt', '@nuxt/eslint', '@nuxt/ui', '@nuxthub/core', 'nuxt-auth-utils'],
   hub: {
     blob: true,
   },
   nitro: {
+    preset: 'cloudflare_module',
+    cloudflare: {
+      deployConfig: true,
+      nodeCompat: true,
+    },
     experimental: {
       openAPI: true,
     },
